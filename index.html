@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Radhika!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --accent-1: #ff6b9a; /* Vibrant Pink */
+      --accent-2: #fda085; /* Warm Coral */
+      --accent-3: #c084fc; /* Soft Lavender */
+      --gold: #ffd97d;    /* Shimmering Gold */
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.8);
+      --bg: #0a0a0f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Quicksand", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Custom Scrollbar */
+    body::-webkit-scrollbar { width: 8px; }
+    body::-webkit-scrollbar-track { background: var(--bg); }
+    body::-webkit-scrollbar-thumb { background: var(--accent-1); border-radius: 4px; }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+    }
+    
+    .cursive-heading {
+        font-family: "Great Vibes", cursive;
+        font-weight: 400;
+    }
+
+    /* Particle Canvas */
+    #particle-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.7;
+    }
+
+    /* Scroll Animation Reveal */
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* === HERO SECTION STYLES === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: radial-gradient(circle at top, #1a0f1f, #0a0a0f 80%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+        z-index: 10;
+        position: relative;
+        padding: 20px;
+        background: rgba(0,0,0,0.3);
+        border-radius: 15px;
+        backdrop-filter: blur(3px);
+        max-width: 90%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-3), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      animation: glow 3s ease-in-out infinite alternate;
+      white-space: nowrap;
+      text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    @keyframes glow { to { text-shadow:0 0 16px rgba(255,107,154,.7);} }
+    
+    .hero p {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 600px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    /* NEW IMAGE BUBBLES CONTAINER */
+    .image-bubbles-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; /* Allows clicks to pass through */
+        overflow: hidden;
+        z-index: 1; /* Below hero-content, above background particles */
+    }
+
+    .image-bubble {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--accent-1);
+        box-shadow: 0 0 25px rgba(255,107,154,0.5), 0 0 10px rgba(255,255,255,0.2) inset;
+        background-color: rgba(255, 255, 255, 0.1);
+        animation: floatAndScale 15s infinite ease-in-out alternate;
+        z-index: 2;
+    }
+
+    .image-bubble img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @keyframes floatAndScale {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        50% { transform: translateY(-20px) scale(1.05); opacity: 1; }
+        100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    }
+    
+    /* SCROLL DOWN ARROW */
+    .scroll-down {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        animation: bounce 2s infinite;
+    }
+    .scroll-down img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        object-fit: cover;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+        40% { transform: translate(-50%, -15px); }
+        60% { transform: translate(-50%, -8px); }
+    }
+
+    /* GALLERY */
+    .gallery {
+      padding: 80px 20px;
+      background: var(--bg);
+    }
+    .gallery h2 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--accent-1);
+    }
+    .g-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .g-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 18px;
+      transition: transform .5s, box-shadow .4s;
+      box-shadow: 0 10px 25px rgba(0,0,0,.5);
+      cursor: pointer;
+    }
+    .g-grid img:hover {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 15px 35px rgba(255,107,154,.5);
+    }
+
+    /* LIGHTBOX */
+    #lightbox {
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+        backdrop-filter: blur(5px);
+    }
+    #lightbox.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    #lightbox img {
+        max-width: 90%;
+        max-height: 85%;
+        border-radius: 10px;
+        box-shadow: 0 0 50px rgba(255,255,255,0.2);
+        transform: scale(0.8);
+        transition: transform 0.4s ease;
+    }
+    #lightbox.active img {
+        transform: scale(1);
+    }
+    .close-lightbox {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 3rem;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    .close-lightbox:hover { transform: scale(1.2); }
+
+    /* FOR ME */
+    .forme {
+      padding: 80px 20px;
+      text-align: center;
+      background: var(--bg);
+    }
+    .forme h2 {
+      font-size: 3rem;
+      color: var(--accent-3);
+      margin-bottom: 40px;
+    }
+    .f-card {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255,255,255,0.03);
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      position: relative;
+    }
+    .f-card p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    .f-photos {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .f-photos img {
+      width: 130px; height: 130px;
+      object-fit: cover;
+      border-radius: 50%;
+      transition: transform .5s, box-shadow .5s;
+      box-shadow: 0 6px 16px rgba(0,0,0,.4);
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+    .f-photos img:hover { transform: scale(1.15) translateY(-5px); box-shadow: 0 10px 20px rgba(192,132,252,0.4); }
+
+    /* WHAT I LOVE SECTION */
+    .what-i-love {
+        padding: 80px 20px;
+        background: var(--bg);
+    }
+    .what-i-love h2 {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 40px;
+        color: var(--gold);
+    }
+    .love-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        max-width: 1000px;
+        margin: auto;
+    }
+    .love-item {
+        background: rgba(255,255,255,0.04);
+        padding: 30px;
+        border-radius: 18px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.08);
+        transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .love-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(255, 217, 125, 0.2);
+    }
+    .love-item .love-thumb {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1rem;
+        overflow: hidden;
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .love-item .love-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .love-item h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: var(--text);
+    }
+    .love-item p {
+        color: var(--muted);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      padding: 80px 20px;
+      max-width: 800px;
+      margin: auto;
+      position: relative;
+      background: var(--bg);
+    }
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, var(--accent-1), transparent);
+        opacity: 0.5;
+    }
+    .timeline h2 {
+      font-size: 3rem;
+      color: var(--accent-1);
+      margin-bottom: 50px;
+      text-align: center;
+    }
+    .t-item {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 40px;
+      position: relative;
+      width: 50%;
+    }
+    .t-item:nth-child(even) {
+        left: 50%;
+        flex-direction: row-reverse;
+    }
+    .t-item::after {
+        content: '';
+        position: absolute;
+        top: 20px;
+        width: 16px;
+        height: 16px;
+        background: var(--accent-1);
+        border-radius: 50%;
+        border: 3px solid var(--bg);
+        box-shadow: 0 0 10px var(--accent-1);
+        z-index: 2;
+    }
+    .t-item:nth-child(odd)::after {
+        right: -40px;
+    }
+    .t-item:nth-child(even)::after {
+        left: -38px;
+    }
+    
+    .t-thumb {
+      width: 150px;
+      height: 150px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,.6);
+    }
+    .t-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .t-thumb:hover img { transform: scale(1.1); }
+    
+    .t-card {
+      background: rgba(255,255,255,0.03);
+      padding: 20px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.1);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .t-item:hover .t-card {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(255,107,154,0.15);
+    }
+    .t-card strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+    .t-card p { color: var(--muted); }
+
+    /* QUOTE / WISHES */
+    .quote {
+      padding: 100px 20px;
+      text-align: center;
+      background: var(--bg);
+    }
+    .quote h2 {
+      font-size: 3rem;
+      color: var(--accent-2);
+      margin-bottom: 18px;
+    }
+    .quote p {
+      font-size: 1.3rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+    }
+    .signature {
+        font-family: 'Great Vibes', cursive;
+        font-size: 2rem;
+        color: var(--accent-1);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:850px){
+        .timeline::before { left: 20px; }
+        .t-item, .t-item:nth-child(even) {
+            width: 100%;
+            left: 0;
+            padding-left: 50px;
+            flex-direction: row;
+        }
+        .t-item::after, .t-item:nth-child(even)::after, .t-item:nth-child(odd)::after {
+            left: 12px;
+            right: auto;
+        }
+    }
+    @media(max-width:500px){
+        .t-item { flex-direction: column; align-items: flex-start; }
+        .t-thumb { width: 100%; height: auto; aspect-ratio: 16/10; }
+        .hero h1 { font-size: clamp(2rem, 10vw, 3.5rem); }
+        .hero p { font-size: 1rem; }
+        .hero-content { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <section class="hero">
+    <div class="image-bubbles-container" id="image-bubbles-container"></div>
+    
+    <div class="hero-content">
+      <h1>🎉 Happy Birthday, Radhika 🎂</h1>
+      <p>
+        To the most beautiful girl I know, may your special day be filled with as
+        much joy and wonder as you bring to the world.
+      </p>
+    </div>
+    <div class="scroll-down">
+      <img src="images/rd9.jpg" alt="Scroll Down">
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2 class="cursive-heading reveal">Beautiful Moments</h2>
+    <div class="g-grid">
+      <img src="images/rd11.jpg" alt="Radhika smiling on a sunny day" class="reveal">
+      <img src="images/rd13.jpg" alt="A candid photo of Radhika laughing" class="reveal">
+      <img src="images/rd17.jpg" alt="Radhika at a special event" class="reveal">
+      <img src="images/rd20.jpg" alt="A happy memory with Radhika" class="reveal">
+    </div>
+  </section>
+
+  <section class="forme">
+    <h2 class="cursive-heading reveal">What You Mean to Me</h2>
+    <div class="f-card reveal">
+      <p>Radhika, words can't fully capture what you mean to me. You're more than a friend; you're a source of joy, a beacon of kindness, and the most incredible person I know. Your presence makes everything better.</p>
+      <div class="f-photos">
+        <img src="images/rd2.jpg" alt="Memory photo 1">
+        <img src="images/rd3.jpg" alt="Memory photo 2">
+        <img src="images/rd4.jpg" alt="Memory photo 3">
+        <img src="images/rd5.jpg" alt="Memory photo 4">
+      </div>
+    </div>
+  </section>
+  
+  <section class="what-i-love">
+    <h2 class="cursive-heading reveal">A Few Things I Love About You...</h2>
+    <div class="love-grid">
+      <div class="love-item reveal">
+        <div class="love-thumb">
+          <img src="images/rd9.jpg" alt="A heart symbol representing kindness">
+        </div>
+        <h3>Your Kind Heart</h3>
+        <p>Your compassion shines so brightly — it warms everyone lucky enough to be around you.</p>
+      </div>
+      <div class="love-item reveal">
+        <div class="love-thumb">
+          <img src="images/rd13.jpg" alt="A symbol representing voice and music">
+        </div>
+        <h3>Your Beautiful Voice</h3>
+        <p>Even when you tease or sound a little rude, I can’t help but love your voice. I could listen to you endlessly.</p>
+      </div>
+      <div class="love-item reveal">
+        <div class="love-thumb">
+          <img src="images/rd20.jpg" alt="A playful and joyful expression">
+        </div>
+        <h3>Your Playful Side</h3>
+        <p>The way you joke and act so childlike makes me forget all my stress — it’s pure magic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <h2 class="cursive-heading reveal">Our Journey of Memories</h2>
+    <div class="t-container">
+      <div class="t-item reveal">
+        <div class="t-card">
+          <strong>The Day We First Met</strong>
+          <p>I still remember it so clearly—what began as an ordinary day turned extraordinary the moment I met you.</p>
+        </div>
+        <div class="t-thumb">
+          <img src="images/rd6.jpg" alt="A symbolic photo representing our first meeting">
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-card">
+          <strong>Our Long Phone Conversations</strong>
+          <p>We could talk for hours without ever getting tired. Every conversation left me wishing for just a little more time with you.</p>
+        </div>
+        <div class="t-thumb">
+          <img src="images/rd7.jpg" alt="A photo symbolizing late-night phone talks">
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-card">
+          <strong>Fights & Forgiveness</strong>
+          <p>We fought, we disagreed, yet we always found our way back to each other. That’s what makes our bond so special.</p>
+        </div>
+        <div class="t-thumb">
+          <img src="images/rd3.jpg" alt="A photo capturing a moment of reconciliation and laughter">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <h2 class="cursive-heading reveal">My Wish For You</h2>
+    <p class="reveal">On your birthday and always, I wish you a future that is as bright and beautiful as your soul. May you be surrounded by love, find joy in every small moment, and achieve every dream you hold in your heart. You deserve all the happiness in the universe.</p>
+    <p class="signature reveal">Happy Birthday, Radhika.</p>
+  </section>
+  
+  <div id="lightbox">
+      <span class="close-lightbox">&times;</span>
+      <img src="" alt="Enlarged gallery image">
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Particle Animation (existing code)
+        const canvas = document.getElementById('particle-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let particlesArray;
+            const colors = ['#ff6b9a', '#c084fc', '#ffd97d', '#ffffff'];
+            class Particle {
+                constructor(x, y, directionX, directionY, size, color) {
+                    this.x = x; this.y = y; this.directionX = directionX;
+                    this.directionY = directionY; this.size = size; this.color = color;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+                update() {
+                    if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                    if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                    this.x += this.directionX;
+                    this.y += this.directionY;
+                    this.draw();
+                }
+            }
+            function initParticles() {
+                particlesArray = [];
+                let numberOfParticles = (canvas.height * canvas.width) / 9000;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    let size = (Math.random() * 1.5) + 0.5;
+                    let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                    let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                    let directionX = (Math.random() * .4) - .2;
+                    let directionY = (Math.random() * .4) - .2;
+                    let color = colors[Math.floor(Math.random() * colors.length)];
+                    particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+                }
+            }
+            function animateParticles() {
+                requestAnimationFrame(animateParticles);
+                ctx.clearRect(0,0,innerWidth, innerHeight);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                }
+            }
+            window.addEventListener('resize', () => {
+                canvas.width = innerWidth;
+                canvas.height = innerHeight;
+                initParticles();
+            });
+            initParticles();
+            animateParticles();
+        }
+
+        // Lightbox Functionality (existing code)
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox) {
+            const lightboxImg = lightbox.querySelector('img');
+            const galleryImages = document.querySelectorAll('.g-grid img');
+            const closeBtn = document.querySelector('.close-lightbox');
+            galleryImages.forEach(img => {
+                img.addEventListener('click', () => {
+                    lightbox.classList.add('active');
+                    lightboxImg.src = img.src;
+                });
+            });
+            const closeLightbox = () => {
+                lightbox.classList.remove('active');
+            };
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+        }
+
+        // Scroll Reveal Animation (existing code)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // --- NEW Image Bubbles Functionality ---
+        const bubbleContainer = document.getElementById('image-bubbles-container');
+        const imageSources = [
+            "images/rd11.jpg", "images/rd2.jpg", "images/rd3.jpg",
+            "images/rd4.jpg", "images/rd5.jpg", "images/rd6.jpg",
+            "images/rd20.jpg", "images/rd13.jpg"
+        ];
+
+        const numBubbles = 8; // How many bubbles to show
+
+        function createBubble(imgSrc) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('image-bubble');
+
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = "Radhika bubble image";
+            bubble.appendChild(img);
+
+            // Randomize size, position, and animation speed
+            const size = Math.random() * (150 - 80) + 80; // Size between 80px and 150px
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+
+            bubble.style.top = `${Math.random() * 100}vh`;
+            bubble.style.left = `${Math.random() * 100}vw`;
+
+            const animationDuration = Math.random() * (25 - 12) + 12; // Duration between 12s and 25s
+            const animationDelay = Math.random() * -animationDuration; // Start at different points
+            
+            bubble.style.animationDuration = `${animationDuration}s`;
+            bubble.style.animationDelay = `${animationDelay}s`;
+            
+            bubbleContainer.appendChild(bubble);
+        }
+
+        // Create the bubbles
+        for (let i = 0; i < numBubbles; i++) {
+            createBubble(imageSources[i % imageSources.length]); // Loop through images if not enough
+        }
+    });
+  </script>
+</body>
+</html>
